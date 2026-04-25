@@ -1,0 +1,129 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f1f5f9;
+}
+
+/* LAYOUT */
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+}
+
+.sidebar button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  background: #334155;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.sidebar button:hover {
+  background: #475569;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* CARD STYLE */
+#billList div {
+  background: white;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* INPUT */
+/* input {
+  padding: 8px;
+  margin: 5px 0;
+} */
+
+/* BUTTON */
+button {
+  cursor: pointer;
+}
+
+/* --------------------------------- */
+
+.page {
+  width: 210mm;
+  background: #fff;
+  padding: 10mm;
+  margin: auto;
+  border: 1px solid #000;
+}
+
+.center { text-align: center; }
+.right { text-align: right; }
+.small { font-size: 12px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 6px;
+}
+
+td, th {
+  border: 1px solid #000;
+  padding: 4px;
+  font-size: 14px;
+  vertical-align: top;
+}
+
+.supplier {
+  width: 55%;
+}
+
+.items th {
+  text-align: center;
+}
+
+input {
+  border: none;
+  width: 100%;
+  font-size: 14px;
+}
+
+input.code {
+  width: 40px;
+}
+
+input.wide {
+  width: 90%;
+}
+
+.words {
+  border: 1px solid #000;
+  padding: 6px;
+  font-size: 14px;
+}
+
+.footer td {
+  height: 80px;
+}
+
+@media print {
+  button { display: none; }
+  body { background: white; }
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>GST Billing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h2>GST App</h2>
+
+    <button onclick="showPage('dashboard')">📊 Dashboard</button>
+    <button onclick="showPage('create')">➕ New Bill</button>
+  </div>
+
+  <!-- MAIN AREA -->
+  <div class="main">
+
+      <!-- DASHBOARD PAGE -->
+      <div id="dashboardPage">
+          <h2>All Bills</h2>
+          
+          <input id="search" placeholder="Search customer...">
+          
+          <div id="billList"></div>
+        </div>
+        
+        <!-- CREATE PAGE -->
+        <div id="createPage" style="display:none;">
+            <!-- 🔥 PUT YOUR EXISTING INVOICE HTML HERE -->
+            <!-- //---------------------------------------------------------------------------------------------- -->
+            
+                <div class="page">
+            
+                    <h2 class="center">Tax Invoice</h2>
+            
+                    <!-- TOP SECTION -->
+                    <table class="outer">
+                        <tr>
+                            <td class="supplier" rowspan="5">
+                                <b>JAY DWARKADHISH BUILDING MATERIAL SUPPLIER</b><br>
+                                GSTIN/UIN : 270NJPS5954K1ZT<br>
+                                State Name : Maharashtra, Code : 27
+                                <br>
+                                <hr>
+                                <b>Buyer:</b>
+                                <input class="wide" id="customer"><br>
+                               <b>GSTIN/UIN :</b> <input class="Code" id="gst"><br>
+                                State Name : Maharashtra, Code : 27
+                            </td>
+            
+                            <td><b>Invoice No.</b><br><b><input id="invoiceNo" readonly></b></td>
+                            <td><b>Dated</b><br><b><input type="date" id="date"></b></td>
+                        </tr>
+            
+                        <tr>
+                            <td><b>Delivery Note</b> <br><b><input id="delivery-note"></b> </td>
+                            <td><b>Mode of Payment</b> <br><b><input id="mode-of-payment"></b> </td>
+                        </tr>
+            
+                        <tr>
+                            <td><b>Supplier's Ref.</b><br><b><input></b></td>
+                            <td><b>Other Reference(s)</b><br><b><input id="other-ref"></b></td>
+                        </tr>
+            
+                        <tr>
+                            <td colspan="2"><b>Buyer's Order No.</b> <b><input id="buyer-order-no"></b> </td>
+                        </tr>
+            
+                        <tr>
+                            <td><b>Dispatch Document No.</b><b><input id="dispatch-doc-no"></b>
+                            </td>
+                            <td><b>Delivery Note Date</b><b><input id="delivery-note-date"></b></td>
+                        </tr>
+            
+                        <tr>
+                            <td class="supplier">Despatched through<b><input id="dispatched-through"></b></td>
+                            <td colspan="2">Destination <b><input id="destination"></b></td>
+                        </tr>
+            
+                        <tr>
+                            <td colspan="3" class="supplier">Terms of Delivery <b><input id="terms-of-delivery"></b></td>
+                            
+                        </tr>
+                    </table>
+            
+                    <!-- ITEM TABLE -->
+                    <table class="items">
+                        <colgroup>
+                            <col style="width:5%">
+                            <col style="width:35%"> <!-- Description (WIDER) -->
+                            <col style="width:10%">
+                            <col style="width:12%">
+                            <col style="width:12%">
+                            <col style="width:8%">
+                            <col style="width:18%"> <!-- Amount -->
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>Sl No.</th>
+                                <th>Description of Goods</th>
+                                <th>HSN/SAC</th>
+                                <th>Quantity</th>
+                                <th>Rate</th>
+                                <th>per</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemBody">
+                            <!-- JS inserts rows -->
+                        </tbody>
+                    </table>
+            
+                    <!-- TOTAL -->
+                  <table class="items">
+              <tbody><tr>
+                <td colspan="6" style="text-align:right;"><b>Total</b></td>
+                <td><span id="subtotal">0</span></td>
+              </tr>
+            
+              <!-- CGST / SGST rows (see next section) -->
+              <tr>
+                <td colspan="6" style="text-align:right;"><i>CGST</i></td>
+                <td id="cgstTotal">0.00</td>
+              </tr>
+              <tr>
+                <td colspan="6" style="text-align:right;"><i>SGST</i></td>
+                <td id="sgstTotal">0.00</td>
+              </tr>
+            
+              <tr>
+                <td colspan="6" style="text-align:right;"><b>Grand Total</b></td>
+                <td><b id="grandTotal">0.00</b></td>
+              </tr>
+            </tbody></table>
+            
+                    <div class="words">
+                        Amount Chargeable (in words):<br>
+                        <b id="amountWords"></b>
+                    </div>
+            
+                    <!-- TAX TABLE -->
+                    <table class="tax">
+                        <tr>
+                            <th>HSN/SAC</th>
+                            <th>Taxable Value</th>
+                            <th colspan="2">Central Tax</th>
+                            <th colspan="2">State Tax</th>
+                            <th>Total Tax Amount</th>
+                        </tr>
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                            <th></th>
+                        </tr>
+                        <!-- <tr>
+                  <td>8507</td>
+                  <td id="taxableVal">0.00</td>
+                  <td>2.5%</td><td id="cgst">0.00</td>
+                  <td>2.5%</td><td id="sgst">0.00</td>
+                  <td id="taxTotal">0.00</td>
+                </tr> -->
+                        <tbody id="taxBody">
+                        </tbody>
+            
+                    </table>
+            
+                    <div class="words">
+                        Tax Amount (in words):<br>
+                        <b id="taxWords"></b>
+                    </div>
+                    
+            <table class="bank">
+                <tr>
+                            <td>
+                                <b>Bank Details:</b><br>
+                                BankName: State Bank of India<br>
+                                Account Number:42062100137<br>
+                                IFSC: SBIN0002171<br>
+                                Branch: P.D.K.V., Akola<br>
+                            </td>
+                        </tr><br>
+            </table>
+                    <!-- FOOTER -->
+                    <table class="footer">
+                        
+                        <tr>
+                            <td>
+                                Declaration:<br>
+                                We declare that this invoice shows the actual price of the goods described and that all particulars
+                                are true and correct.
+                            </td>
+                            <td>
+                                JAY DWARKADHISH BUILDING MATERIAL SUPPLIER<br><br><br>
+                                Authorised Signatory
+                            </td>
+                        </tr>
+                    </table>
+            
+                    <p class="center small">This is a Computer Generated Invoice</p>
+            
+        <button onclick="addItem()">Add Item</button>
+                    <button onclick="window.print()">Print / Download PDF</button>
+            
+                </div>
+            
+            <!-- //------------------------------------------------------ -->
+        </div>
+
+  </div>
+
+</div>
+
+<!-- ------------------------- -->
+    <div class="invoice">
+
+        <h2>Tax Invoice</h2>
+
+        Customer: <input ><br>
+        GST: <input ><br>
+        Date: <input type="date" ><br>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>HSN</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>GST %</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody id="itemBody"></tbody>
+        </table>
+
+
+        <h3>Subtotal: ₹ <span id="subtotal">0</span></h3>
+        <h3>CGST: ₹ <span id="cgst">0</span></h3>
+        <h3>SGST: ₹ <span id="sgst">0</span></h3>
+        <h2>Total: ₹ <span id="grand">0</span></h2>
+
+        <button onclick="saveBill()">Save</button>
+
+    </div>
+
+<button onclick="newBill()">New Bill</button>
+
+<hr>
+<h2>Saved Bills</h2>
+<input id="search" placeholder="Search customer..."> <br> <br>
+<div id="billList"></div>
+
+<script type="module" src="script.js"></script>
+
+</html>
